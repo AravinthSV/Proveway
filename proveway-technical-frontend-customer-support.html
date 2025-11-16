@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOGO Offer</title>
+    <style>
+        :root {
+            --main-color: #f56981;
+            --light-pink-bg: #fffafb; 
+            --border-color: #E0E0E0;
+            --text-dark: #333333;
+            --text-light: #888888;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Helvetica Neue', Arial, sans-serif;
+        }
+
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: #F9F9F9;
+            color: var(--text-dark);
+        }
+
+        .container {
+          width: 100%;
+    max-width: 535px;
+    padding: 20px 70px;
+    background: #FFFFFF;
+    border-radius: 10px;
+        }
+
+        .title {
+            display: flex;
+            align-items: center;
+            font-size: 20px;
+            font-weight: bold;
+            color: var(--main-color);
+            white-space: nowrap;
+            margin-bottom: 20px; 
+        }
+
+        .title::before, .title::after {
+            content: "";
+            flex: 1;
+            height: 1px; 
+            background-color: var(--border-color);
+            margin: 0 15px;
+        }
+
+        .box {
+            border: 2.5px solid var(--border-color);
+            padding: 20px 15px;
+            margin-bottom: 15px; 
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            text-align: left;
+        }
+
+        .box.active {
+            border-color: var(--main-color);
+            background: var(--light-pink-bg);
+        }
+
+        .box input[type="radio"] {
+            appearance: none;
+            width: 14px; 
+            height: 14px;
+            border: 2px solid var(--main-color);
+            border-radius: 50%;
+            outline: none;
+            display: inline-block;
+            position: absolute;
+            left: 20px;
+            top: 30px;
+        }
+
+        .box input[type="radio"]:checked {
+            background: var(--main-color);
+            border: 2px solid white;
+            box-shadow: 0 0 0 2px var(--main-color);
+        }
+
+        .label-wrapper {
+            padding-left: 35px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px; 
+        }
+
+        .label-text {
+            font-size: 16px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+        }
+
+        .discount {
+            background: var(--main-color);
+            color: #fff;
+            padding: 2px 6px;
+            font-size: 12px;
+            font-weight: 500;
+            margin-left: 10px;
+        }
+
+        .price-wrapper {
+            text-align: right; 
+        }
+
+        .price {
+            font-weight: 600;
+            font-size: 16px;
+            color: var(--text-dark);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-light);
+            font-size: 14px;
+            display: block; 
+        }
+
+        .most-popular {
+            position: absolute;
+            top: -12px; 
+            right: 2px;
+            background: var(--main-color);
+            color: #fff;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .options {
+            display: none;
+            margin-top: 15px;
+            padding-left: 35px; 
+            padding-top: 15px;
+        }
+
+        .box.active .options {
+            display: block;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: flex-start;
+            margin-bottom: 10px;
+            gap: 15px; 
+        }
+        
+        .option-row .item-number {
+            font-weight: 500;
+            font-size: 11px;
+            color: var(--text-dark);
+            padding-top: 23px; 
+        }
+
+        .select-group {
+            flex: 0.3; 
+        }
+
+        .option-label {
+            font-weight: 550;
+            font-size: 11px;
+            color: var(--text-dark);
+            margin-bottom: 5px;
+            display: block;
+        }
+
+        .select-group select {
+            width: 100%;
+            padding: 8px;
+            font-size: 14px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background: #fff;
+        }
+
+        .footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 20px;
+            font-weight: normal;
+            font-size: 14px;
+        }
+
+        .delivery {
+            color: var(--main-color);
+        }
+
+        .totals {
+            color: var(--text-dark);
+            font-weight: 550;
+            padding: 5px;
+        }
+
+        .add-to-cart {
+            background: var(--main-color);
+            color: white;
+            font-size: 18px; 
+            font-weight: bold;
+            padding: 15px; 
+            border: none;
+            border-radius: 5px;
+            width: 100%;
+            margin-top: 20px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .add-to-cart:hover {
+            background: #d44a6f;
+        }
+
+        .powered-by {
+            text-align: center;
+            margin-top: 20px;
+            font-size: 12px;
+            color: var(--text-light);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <div class="title">YAY! It's BOGO</div>
+
+        <div class="box" data-id="1" data-price="10.00">
+            <input type="radio" name="offer" id="offer1">
+            <div class="label-wrapper">
+                <label for="offer1" class="label-text">1 Unit <span class="discount">10% Off</span></label>
+                <div class="price-wrapper">
+                    <span class="price">$10.00 USD</span>
+                    <span class="old-price">$24.00 USD</span>
+                </div>
+            </div>
+            <div class="options">
+                <div class="option-row">
+                    <div class="item-number">#1</div>
+                    <div class="select-group">
+                        <label class="option-label">Size</label>
+                        <select><option>S</option><option>M</option><option>L</option></select>
+                    </div>
+                    <div class="select-group">
+                        <label class="option-label">Color</label>
+                        <select><option>Black</option><option>Red</option><option>Blue</option></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box active" data-id="2" data-price="18.00">
+            <span class="most-popular">MOST POPULAR</span>
+            <input type="radio" name="offer" id="offer2" checked>
+            <div class="label-wrapper">
+                <label for="offer2" class="label-text">2 Unit <span class="discount">20% Off</span></label>
+                <div class="price-wrapper">
+                    <span class="price">$18.00 USD</span>
+                    <span class="old-price">$24.00 USD</span>
+                </div>
+            </div>
+            <div class="options">
+                <div class="option-row">
+                    <div class="item-number">#1</div>
+                    <div class="select-group">
+                        <label class="option-label">Size</label>
+                        <select><option>S</option><option>M</option><option>L</option></select>
+                    </div>
+                    <div class="select-group">
+                        <label class="option-label">Color</label>
+                        <select><option>Black</option><option>Red</option><option>Blue</option></select>
+                    </div>
+                </div>
+                <div class="option-row">
+                    <div class="item-number">#2</div>
+                    <div class="select-group">
+                            <label class="option-label"></label>
+                        <select><option>S</option><option>M</option><option>L</option></select>
+                    </div>
+                    <div class="select-group">
+                            <label class="option-label"></label>
+                        <select><option>Black</option><option>Red</option><option>Blue</option></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="box" data-id="3" data-price="24.00">
+            <input type="radio" name="offer" id="offer3">
+            <div class="label-wrapper">
+                <label for="offer3" class="label-text">3 Unit <span class="discount">30% Off</span></label>
+                <div class="price-wrapper">
+                    <span class="price">$24.00 USD</span>
+                    <span class="old-price">$24.00 USD</span>
+                </div>
+            </div>
+            <div class="options">
+                <div class="option-row">
+                    <div class="item-number">#1</div>
+                    <div class="select-group">
+                        <label class="option-label">Size</label>
+                        <select><option>S</option><option>M</option><option>L</option></select>
+                    </div>
+                    <div class="select-group">
+                        <label class="option-label">Color</label>
+                        <select><option>Black</option><option>Red</option><option>Blue</option></select>
+                    </div>
+                </div>
+                <div class="option-row">
+                    <div class="item-number">#2</div>
+                    <div class="select-group">
+                        <label class="option-label"></label>
+                        <select><option>S</option><option>M</option><option>L</option></select>
+                    </div>
+                    <div class="select-group">
+                        <label class="option-label"></label>
+                        <select><option>Black</option><option>Red</option><option>Blue</option></select>
+                    </div>
+                </div>
+                <div class="option-row">
+                    <div class="item-number">#3</div>
+                    <div class="select-group">
+                        <label class="option-label"></label>
+                        <select><option>S</option><option>M</option><option>L</option></select>
+                    </div>
+                    <div class="select-group">
+                        <label class="option-label"></label>
+                        <select><option>Black</option><option>Red</option><option>Blue</option></select>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="delivery" id="delivery">Free Delivery</div>
+            <div class="totals" id="total">Total: $0.00</div>
+        </div>
+
+        <button class="add-to-cart">+ Add to Cart</button>
+
+        <div class="powered-by">@ Powered by Pumper</div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            const boxes = document.querySelectorAll('.box');
+            const totalElement = document.getElementById('total');
+
+            function updateTotalPrice(price) {
+                const formattedPrice = parseFloat(price).toFixed(2);
+                totalElement.textContent = `Total: $${formattedPrice} USD`;
+            }
+
+            function selectBox(clickedBox) {
+                boxes.forEach(box => {
+                    box.classList.remove('active');
+                    box.querySelector('input[type="radio"]').checked = false;
+                });
+
+                clickedBox.classList.add('active');
+                clickedBox.querySelector('input[type="radio"]').checked = true;
+
+                const price = clickedBox.dataset.price;
+                updateTotalPrice(price);
+            }
+
+            boxes.forEach(box => {
+                box.addEventListener('click', (event) => {
+                    selectBox(event.currentTarget);
+                });
+            });
+
+            const initiallyActiveBox = document.querySelector('.box.active');
+            if (initiallyActiveBox) {
+                updateTotalPrice(initiallyActiveBox.dataset.price);
+            }
+        });
+    </script>
+</body>
+</html>
